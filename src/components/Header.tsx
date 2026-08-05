@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from '../lib/router'
+import { useTheme } from '../lib/theme'
 import BrandMark from './BrandMark'
+import { Sun, Moon } from 'lucide-react'
 
 const navLinks = [
   { to: '/products', label: '产品矩阵' },
@@ -12,6 +14,7 @@ const navLinks = [
 
 export default function Header() {
   const location = useLocation()
+  const { theme, toggleTheme } = useTheme()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -29,16 +32,21 @@ export default function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-brand-bg/80 backdrop-blur-xl border-b border-white/[0.04] shadow-lg shadow-black/10'
+          ? 'bg-brand-bg/80 dark:bg-brand-bg/80 backdrop-blur-xl shadow-lg shadow-black/10 border-b border-white/[0.04] dark:border-white/[0.04]'
           : 'bg-transparent'
       }`}
+      style={scrolled && theme === 'light' ? {
+        backgroundColor: 'rgba(255,255,255,0.85)',
+        borderColor: 'rgba(0,0,0,0.06)',
+        boxShadow: '0 1px 8px rgba(0,0,0,0.04)'
+      } : {}}
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5 group">
           <BrandMark className="h-7 w-auto transition-transform duration-300 group-hover:scale-105" />
           <span className="text-lg font-bold tracking-tight">
-            <span className="text-white">After</span>
+            <span className="text-heading">After</span>
             <span className="text-brand-amber">AI</span>
           </span>
         </Link>
@@ -52,7 +60,7 @@ export default function Header() {
               className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                 location.pathname === link.to
                   ? 'text-brand-amber bg-brand-amber/10'
-                  : 'text-brand-muted hover:text-white hover:bg-white/[0.04]'
+                  : 'text-brand-muted hover:text-heading hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
               }`}
             >
               {link.label}
@@ -60,36 +68,64 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Desktop CTA */}
-        <Link
-          to="/about"
-          className="hidden md:inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold bg-brand-amber text-white hover:bg-brand-amberLight transition-all duration-200 hover:shadow-lg hover:shadow-brand-amber/20"
-        >
-          联系我们
-        </Link>
+        {/* Desktop CTA area */}
+        <div className="hidden md:flex items-center gap-3">
+          {/* Theme Toggle */}
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-lg text-brand-muted hover:text-heading transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
+            aria-label="Toggle theme"
+            title={theme === 'dark' ? '切换亮色模式' : '切换暗色模式'}
+          >
+            {theme === 'dark' ? (
+              <Sun className="w-4.5 h-4.5" />
+            ) : (
+              <Moon className="w-4.5 h-4.5" />
+            )}
+          </button>
+
+          <Link
+            to="/about"
+            className="inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold bg-brand-amber text-white hover:bg-brand-amberLight transition-all duration-200 hover:shadow-lg hover:shadow-brand-amber/20"
+          >
+            联系我们
+          </Link>
+        </div>
 
         {/* Mobile Toggle */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden p-2 rounded-lg text-brand-muted hover:text-white hover:bg-white/[0.04] transition-colors"
-          aria-label="Menu"
-        >
-          {mobileOpen ? (
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          ) : (
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          )}
-        </button>
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-lg text-brand-muted hover:text-heading transition-colors"
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="p-2 rounded-lg text-brand-muted hover:text-heading transition-colors"
+            aria-label="Menu"
+          >
+            {mobileOpen ? (
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-brand-bg/95 backdrop-blur-xl border-t border-white/[0.04]">
-          <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
+        <div className="md:hidden bg-brand-bg/95 dark:bg-brand-bg/95 backdrop-blur-xl border-t border-white/[0.04]">
+          <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1" style={theme === 'light' ? {
+            backgroundColor: 'rgba(255,255,255,0.95)',
+            borderColor: 'rgba(0,0,0,0.06)'
+          } : {}}>
             {navLinks.map((link) => (
               <Link
                 key={link.to}
@@ -97,7 +133,7 @@ export default function Header() {
                 className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                   location.pathname === link.to
                     ? 'text-brand-amber bg-brand-amber/10'
-                    : 'text-brand-muted hover:text-white hover:bg-white/[0.04]'
+                    : 'text-brand-muted hover:text-heading hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
                 }`}
               >
                 {link.label}
