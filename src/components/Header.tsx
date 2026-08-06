@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from '../lib/router'
 import { useTheme } from '../lib/theme'
 import BrandMark from './BrandMark'
-import { Sun, Moon, Monitor } from 'lucide-react'
+import { Sun, Moon } from 'lucide-react'
 
 const navLinks = [
   { to: '/products', label: '产品矩阵' },
@@ -12,21 +12,9 @@ const navLinks = [
   { to: '/cases', label: '客户案例' },
 ]
 
-const themeIcons = {
-  system: Monitor,
-  dark: Moon,
-  light: Sun,
-} as const
-
-const themeTooltips = {
-  system: '当前：跟随系统（点击切换）',
-  dark: '当前：暗色模式（点击切换）',
-  light: '当前：亮色模式（点击切换）',
-} as const
-
 export default function Header() {
   const location = useLocation()
-  const { theme, resolvedTheme, cycleTheme } = useTheme()
+  const { theme, resolvedTheme, toggleTheme } = useTheme()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -40,7 +28,7 @@ export default function Header() {
     setMobileOpen(false)
   }, [location.pathname])
 
-  const ThemeIcon = themeIcons[theme]
+  const ThemeIcon = resolvedTheme === 'dark' ? Sun : Moon
 
   return (
     <header
@@ -86,10 +74,10 @@ export default function Header() {
         <div className="hidden md:flex items-center gap-3">
           {/* Theme Toggle */}
           <button
-            onClick={cycleTheme}
+            onClick={toggleTheme}
             className="p-2 rounded-lg text-brand-muted hover:text-heading transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
             aria-label="Toggle theme"
-            title={themeTooltips[theme]}
+            title={resolvedTheme === 'dark' ? '切换到亮色模式' : '切换到暗色模式'}
           >
             <ThemeIcon className="w-4.5 h-4.5" />
           </button>
@@ -105,7 +93,7 @@ export default function Header() {
         {/* Mobile Toggle */}
         <div className="flex md:hidden items-center gap-2">
           <button
-            onClick={cycleTheme}
+            onClick={toggleTheme}
             className="p-2 rounded-lg text-brand-muted hover:text-heading transition-colors"
             aria-label="Toggle theme"
           >

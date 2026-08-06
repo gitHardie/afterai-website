@@ -6,14 +6,14 @@ interface ThemeContextType {
   theme: Theme
   resolvedTheme: 'dark' | 'light'
   setTheme: (theme: Theme) => void
-  cycleTheme: () => void
+  toggleTheme: () => void
 }
 
 const ThemeContext = createContext<ThemeContextType>({
   theme: 'system',
   resolvedTheme: 'dark',
   setTheme: () => {},
-  cycleTheme: () => {},
+  toggleTheme: () => {},
 })
 
 function resolveTheme(theme: Theme): 'dark' | 'light' {
@@ -59,16 +59,21 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return () => mql.removeEventListener('change', handler)
   }, [theme, applyTheme])
 
-  const cycleTheme = () => {
+  // Toggle: always switch between dark and light
+  // If currently 'system', lock to the opposite of what's currently showing
+  const toggleTheme = () => {
     setTheme(prev => {
-      const order: Theme[] = ['system', 'dark', 'light']
-      const idx = order.indexOf(prev)
-      return order[(idx + 1) % order.length]
+      if (prev === 'system') {
+        // First manual toggle: go to opposite of current resolved
+        return resolvedTheme === 'dark' ? 'light' : 'dark'
+      }
+      // Already manual: just flip
+      return prev === 'dark' ? 'light' : 'dark'
     })
   }
 
   return (
-    <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme, cycleTheme }}>
+    <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   )
