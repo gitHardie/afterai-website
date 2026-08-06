@@ -10,8 +10,8 @@ import About from './pages/About'
 import Cases from './pages/Cases'
 
 function AppContent() {
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
+  const { theme, resolvedTheme } = useTheme()
+  const isDark = resolvedTheme === 'dark'
   return (
     <div className={`min-h-screen flex flex-col ${isDark ? 'bg-brand-bg text-white/90' : 'bg-white text-slate-800'}`}>
       <Header />

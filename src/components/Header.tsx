@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from '../lib/router'
 import { useTheme } from '../lib/theme'
 import BrandMark from './BrandMark'
-import { Sun, Moon } from 'lucide-react'
+import { Sun, Moon, Monitor } from 'lucide-react'
 
 const navLinks = [
   { to: '/products', label: '产品矩阵' },
@@ -12,9 +12,21 @@ const navLinks = [
   { to: '/cases', label: '客户案例' },
 ]
 
+const themeIcons = {
+  system: Monitor,
+  dark: Moon,
+  light: Sun,
+} as const
+
+const themeTooltips = {
+  system: '当前：跟随系统（点击切换）',
+  dark: '当前：暗色模式（点击切换）',
+  light: '当前：亮色模式（点击切换）',
+} as const
+
 export default function Header() {
   const location = useLocation()
-  const { theme, toggleTheme } = useTheme()
+  const { theme, resolvedTheme, cycleTheme } = useTheme()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -28,6 +40,8 @@ export default function Header() {
     setMobileOpen(false)
   }, [location.pathname])
 
+  const ThemeIcon = themeIcons[theme]
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -35,7 +49,7 @@ export default function Header() {
           ? 'bg-brand-bg/80 dark:bg-brand-bg/80 backdrop-blur-xl shadow-lg shadow-black/10 border-b border-white/[0.04] dark:border-white/[0.04]'
           : 'bg-transparent'
       }`}
-      style={scrolled && theme === 'light' ? {
+      style={scrolled && resolvedTheme === 'light' ? {
         backgroundColor: 'rgba(255,255,255,0.85)',
         borderColor: 'rgba(0,0,0,0.06)',
         boxShadow: '0 1px 8px rgba(0,0,0,0.04)'
@@ -72,16 +86,12 @@ export default function Header() {
         <div className="hidden md:flex items-center gap-3">
           {/* Theme Toggle */}
           <button
-            onClick={toggleTheme}
+            onClick={cycleTheme}
             className="p-2 rounded-lg text-brand-muted hover:text-heading transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
             aria-label="Toggle theme"
-            title={theme === 'dark' ? '切换亮色模式' : '切换暗色模式'}
+            title={themeTooltips[theme]}
           >
-            {theme === 'dark' ? (
-              <Sun className="w-4.5 h-4.5" />
-            ) : (
-              <Moon className="w-4.5 h-4.5" />
-            )}
+            <ThemeIcon className="w-4.5 h-4.5" />
           </button>
 
           <Link
@@ -95,11 +105,11 @@ export default function Header() {
         {/* Mobile Toggle */}
         <div className="flex md:hidden items-center gap-2">
           <button
-            onClick={toggleTheme}
+            onClick={cycleTheme}
             className="p-2 rounded-lg text-brand-muted hover:text-heading transition-colors"
             aria-label="Toggle theme"
           >
-            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            <ThemeIcon className="w-4 h-4" />
           </button>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -122,7 +132,7 @@ export default function Header() {
       {/* Mobile Menu */}
       {mobileOpen && (
         <div className="md:hidden bg-brand-bg/95 dark:bg-brand-bg/95 backdrop-blur-xl border-t border-white/[0.04]">
-          <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1" style={theme === 'light' ? {
+          <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1" style={resolvedTheme === 'light' ? {
             backgroundColor: 'rgba(255,255,255,0.95)',
             borderColor: 'rgba(0,0,0,0.06)'
           } : {}}>

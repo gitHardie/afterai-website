@@ -119,8 +119,8 @@ function AccordionItem({ step, isDark, index }: { step: typeof steps[0]; isDark:
 }
 
 export default function Services() {
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
+  const { theme, resolvedTheme } = useTheme()
+  const isDark = resolvedTheme === 'dark'
 
   return (
     <div className="grid-bg">

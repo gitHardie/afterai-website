@@ -45,8 +45,8 @@ const products = [
 const partners = ['Microsoft', 'AWS', '百度智能云', '腾讯云', 'GotoAI']
 
 export default function Products() {
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
+  const { theme, resolvedTheme } = useTheme()
+  const isDark = resolvedTheme === 'dark'
 
   return (
     <div className="grid-bg">

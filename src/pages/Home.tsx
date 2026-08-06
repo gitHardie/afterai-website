@@ -78,8 +78,8 @@ const stats = [
 ]
 
 export default function Home() {
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
+  const { theme, resolvedTheme } = useTheme()
+  const isDark = resolvedTheme === 'dark'
 
   return (
     <div className="grid-bg">

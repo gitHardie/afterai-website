@@ -90,8 +90,8 @@ function FaqItem({ faq, isDark, index }: { faq: typeof faqs[0]; isDark: boolean;
 }
 
 export default function Infra() {
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
+  const { theme, resolvedTheme } = useTheme()
+  const isDark = resolvedTheme === 'dark'
 
   return (
     <div className="grid-bg">
