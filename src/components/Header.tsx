@@ -68,6 +68,10 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+          <a href="https://fde.afterai.tech" target="_blank" rel="noopener noreferrer"
+            className="px-3.5 py-2 rounded-lg text-sm font-medium text-brand-cyan hover:text-brand-cyan hover:bg-brand-cyan/10 transition-all duration-200">
+            FDE学院 ↗
+          </a>
         </nav>
 
         {/* Desktop CTA area */}
@@ -137,6 +141,10 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
+            <a href="https://fde.afterai.tech" target="_blank" rel="noopener noreferrer"
+              className="px-4 py-3 rounded-lg text-sm font-medium text-brand-cyan text-center hover:bg-brand-cyan/10 transition-colors">
+              FDE学院 ↗
+            </a>
             <Link
               to="/about"
               className="mt-2 px-4 py-3 rounded-lg text-sm font-semibold bg-brand-amber text-white text-center hover:bg-brand-amberLight transition-colors"

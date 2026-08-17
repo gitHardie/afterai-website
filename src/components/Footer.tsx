@@ -14,8 +14,8 @@ const footerLinks = {
     { label: '落地服务', to: '/services' },
   ],
   community: [
-    { label: '续章社区', href: '#' },
-    { label: '技术博客', href: '#' },
+    { label: 'FDE学院', href: 'https://fde.afterai.tech' },
+    { label: 'AI百宝箱', href: 'https://tools.afterai.tech' },
     { label: '联系我们', to: '/about' },
   ],
 }

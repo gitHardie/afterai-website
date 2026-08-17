@@ -333,6 +333,49 @@ export default function Home() {
         </div>
       </section>
 
+
+      {/* FDE Academy Banner */}
+      <section className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <ScrollReveal>
+            <div className="relative overflow-hidden rounded-3xl border border-brand-cyan/20 bg-gradient-to-br from-brand-cyan/5 via-transparent to-brand-amber/5 p-10 md:p-14">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-brand-cyan/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+              <div className="relative flex flex-col md:flex-row items-start md:items-center gap-8">
+                <div className="flex-1">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-cyan/10 text-brand-cyan text-xs font-medium mb-4">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-pulse" />
+                    NEW
+                  </div>
+                  <h2 className="text-2xl md:text-3xl font-bold text-heading mb-3">
+                    FDE学院 — IT人AI转型第一站
+                  </h2>
+                  <p className="text-brand-muted leading-relaxed mb-4 max-w-xl">
+                    Forward Deployment Engineer（前沿部署工程师）是 enterprise AI 落地的核心角色。
+                    这里提供 FDE 技术转型路线、CIO→CAIO 进阶路径、薪酬数据、学习地图和行业案例。
+                  </p>
+                  <div className="flex flex-wrap gap-3 text-xs text-brand-muted">
+                    {['FDE是什么', 'IT转型路径', '薪酬报告', '经典案例', '学习路线', '技术栈'].map(tag => (
+                      <span key={tag} className="px-2.5 py-1 rounded-full bg-black/[0.03] dark:bg-white/[0.06]">{tag}</span>
+                    ))}
+                  </div>
+                </div>
+                <a
+                  href="https://fde.afterai.tech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-cyan text-white font-semibold hover:opacity-90 transition-all hover:shadow-lg hover:shadow-brand-cyan/20"
+                >
+                  进入FDE学院
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-24 md:py-32 relative">
         <div className="absolute inset-0 hero-glow pointer-events-none opacity-60" />
